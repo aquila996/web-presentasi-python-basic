@@ -91,6 +91,7 @@
             height: 260px;
             border-radius: 50%;
             border: 34px solid rgba(97, 218, 251, 0.035);
+            pointer-events: none;
         }
 
         .cover-slide {
@@ -110,6 +111,7 @@
             color: rgba(255, 212, 59, 0.14);
             font: 800 9rem "Consolas", monospace;
             letter-spacing: -18px;
+            pointer-events: none;
         }
 
         .eyebrow {
@@ -166,6 +168,37 @@
 
         .student-details strong {
             color: var(--cyan);
+        }
+
+        /* Pemutar Sound YouTube di bagian bawah Slide Penutup */
+        .closing-sound-box {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 28px;
+            padding: 14px 22px;
+            border: 1px solid rgba(97, 218, 251, 0.25);
+            border-radius: 16px;
+            background: rgba(8, 17, 31, 0.65);
+        }
+
+        .closing-sound-label {
+            color: var(--cyan);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .youtube-audio-frame {
+            width: min(320px, 72vw);
+            height: 64px;
+            border: none;
+            border-radius: 10px;
+            background: #000;
         }
 
         .content-slide {
@@ -425,6 +458,7 @@
             .exercise { padding: 6px 8px; font-size: 0.72rem; }
             .cover-slide h1 { font-size: 3.4rem; }
             .cover-slide::before { top: 30px; font-size: 5.5rem; }
+            .closing-sound-box { margin-top: 16px; padding: 10px 14px; }
             .controls { padding: 0 10px; column-gap: 6px; }
             .controls button { width: 94px; height: 38px; }
             .controls .fullscreen-button { width: 42px; padding: 0; }
@@ -457,6 +491,19 @@
                 <span class="eyebrow">Python Basic</span>
                 <h1>TERIMA KASIH</h1>
                 <p>Terima kasih telah menyimak presentasi ini. Semoga materi Python Basic bermanfaat dan selamat mencoba!</p>
+
+                <!-- Sound Penutup (YouTube Embed) -->
+                <div class="closing-sound-box">
+                    <span class="closing-sound-label">🔊 Sound Penutup</span>
+                    <iframe
+                        id="closingSoundFrame"
+                        class="youtube-audio-frame"
+                        src=""
+                        title="Sound Penutup Presentasi"
+                        allow="autoplay; encrypted-media"
+                        allowfullscreen>
+                    </iframe>
+                </div>
             </article>
         </section>
 
@@ -630,6 +677,8 @@
         const nextBtn = document.getElementById("nextBtn");
         const fullscreenBtn = document.getElementById("fullscreenBtn");
         const fullscreenStatus = document.getElementById("fullscreenStatus");
+        const closingSoundFrame = document.getElementById("closingSoundFrame");
+        const YOUTUBE_EMBED_URL = "https://www.youtube.com/embed/3ssL8vx7Xhg?autoplay=1&rel=0";
         let currentSlide = 0;
 
         function showSlide(index) {
@@ -639,6 +688,17 @@
             slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
             prevBtn.disabled = currentSlide === 0;
             nextBtn.disabled = currentSlide === slides.length - 1;
+
+            // Putar sound YouTube hanya saat berada di slide terakhir (TERIMA KASIH)
+            if (closingSoundFrame) {
+                if (currentSlide === slides.length - 1) {
+                    if (!closingSoundFrame.src.includes("3ssL8vx7Xhg")) {
+                        closingSoundFrame.src = YOUTUBE_EMBED_URL;
+                    }
+                } else {
+                    closingSoundFrame.src = "";
+                }
+            }
         }
 
         prevBtn.addEventListener("click", () => showSlide(currentSlide - 1));
